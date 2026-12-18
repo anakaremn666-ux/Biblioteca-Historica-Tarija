@@ -1,0 +1,548 @@
+
+ion-content {
+  --background: #fbfaf7;
+}
+
+.page-content {
+  width: min(100% - 34px, 900px);
+  margin: 30px auto 45px;
+  padding-bottom: 35px;
+}
+
+.welcome-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 340px;
+  padding: 45px 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px solid #d9c397;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,255,255,.95), transparent 55%),
+    linear-gradient(145deg, #fffaf0 0%, #eee0c3 100%);
+  box-shadow: 0 12px 32px rgba(96, 67, 42, .07);
+}
+
+.welcome-overline {
+  color: #a17c47;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.4px;
+}
+
+.ornament {
+  margin-top: 30px;
+  color: #b28a4d;
+  font-size: 24px;
+}
+
+.welcome-card h1 {
+  margin: 9px 0;
+  color: #9a7744;
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 8vw, 51px);
+  font-weight: 500;
+  letter-spacing: .5px;
+}
+
+.welcome-card h2 {
+  margin: 5px 0;
+  color: #60472e;
+  font-size: 20px;
+  font-weight: 650;
+}
+
+.welcome-divider {
+  width: 80px;
+  height: 1px;
+  margin: 23px 0;
+  background: #b28a4d;
+}
+
+.welcome-card p {
+  max-width: 390px;
+  margin: 0;
+  color: #806b4f;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.welcome-footer {
+  margin-top: 34px;
+  color: #a17c47;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 2px;
+}
+
+.welcome-information {
+  margin-top: 24px;
+  padding: 26px;
+  border: 1px solid #e5d8c0;
+  border-radius: 19px;
+  background: #fffefa;
+  text-align: center;
+}
+
+.information-symbol {
+  color: #b28a4d;
+  font-size: 30px;
+}
+
+.welcome-information h2 {
+  margin: 9px 0;
+  color: #60472e;
+  font-size: 19px;
+}
+
+.welcome-information p {
+  max-width: 520px;
+  margin: 0 auto;
+  color: #8c795f;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.welcome-information button {
+  min-height: 46px;
+  margin-top: 20px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: #765936;
+  color: #fffaf0;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.welcome-information button span {
+  margin-left: 12px;
+}
+
+.eyebrow {
+  color: #a17c47;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.section-heading {
+  margin: 10px 3px 23px;
+}
+
+.section-heading h1 {
+  margin: 9px 0;
+  color: #60472e;
+  font-size: clamp(27px, 5vw, 34px);
+  font-weight: 750;
+}
+
+.section-heading p {
+  margin: 0;
+  color: #89765d;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.loan-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 23px;
+  margin-bottom: 18px;
+  border: 1px solid #e2d2b3;
+  border-radius: 17px;
+  background: linear-gradient(120deg, #fffaf0, #f1e6d2);
+}
+
+.loan-summary > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.summary-number {
+  color: #80603a;
+  font-size: 30px;
+  font-weight: 750;
+}
+
+.summary-label {
+  color: #9b8565;
+  font-size: 12px;
+}
+
+.summary-decoration {
+  color: #b28a4d;
+  font-size: 35px;
+}
+
+.records-list {
+  display: grid;
+  gap: 14px;
+}
+
+.loan-card {
+  overflow: hidden;
+  border: 1px solid #e6d9c3;
+  border-radius: 17px;
+  background: #fffefa;
+  box-shadow: 0 5px 17px rgba(74, 53, 30, .045);
+}
+
+.loan-card summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 19px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.loan-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.loan-main {
+  min-width: 0;
+}
+
+.loan-label {
+  color: #a17c47;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.loan-main h2 {
+  margin: 6px 0;
+  color: #60472e;
+  font-size: 17px;
+}
+
+.loan-date {
+  color: #99846a;
+  font-size: 11px;
+}
+
+.loan-summary-right {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.status-pill {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.status-pill.active {
+  background: #e8efe2;
+  color: #567049;
+}
+
+.status-pill.completed {
+  background: #e8eaf0;
+  color: #626b82;
+}
+
+.status-pill.inactive {
+  background: #f5e6e1;
+  color: #98584d;
+}
+
+.expand-icon {
+  color: #a17c47;
+  font-size: 21px;
+  transition: transform .2s ease;
+}
+
+.loan-card[open] .expand-icon {
+  transform: rotate(180deg);
+}
+
+.loan-data {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 17px 19px;
+  background: #fcf8f0;
+  border-top: 1px solid #eee2ce;
+}
+
+.loan-data div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.loan-data span {
+  color: #a18b6e;
+  font-size: 10px;
+}
+
+.loan-data strong {
+  color: #60472e;
+  font-size: 12px;
+}
+
+.loan-books-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 19px 10px;
+  color: #a17c47;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.loan-books-heading span:last-child {
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+.loan-book {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 19px;
+  border-top: 1px solid #f0e8dc;
+}
+
+.book-symbol {
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #f2e7d3;
+  color: #98764d;
+  font-size: 19px;
+}
+
+.book-information {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.book-information strong {
+  color: #60472e;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.book-information span {
+  color: #a18b6e;
+  font-size: 10px;
+}
+
+.book-state {
+  color: #8a7048;
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.book-state.returned {
+  color: #63805c;
+}
+
+.empty-card,
+.state-card {
+  margin-top: 18px;
+  padding: 34px 20px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  border: 1px solid #e5d8c0;
+  border-radius: 18px;
+  background: #fffefa;
+}
+
+.empty-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f3e8d5;
+  color: #a17c47;
+  font-size: 28px;
+}
+
+.empty-card h2 {
+  margin: 17px 0 7px;
+  color: #60472e;
+  font-size: 18px;
+}
+
+.empty-card p,
+.state-card p {
+  max-width: 320px;
+  margin: 0;
+  color: #958169;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.state-card ion-spinner {
+  color: #a17c47;
+  margin-bottom: 12px;
+}
+
+.error-card {
+  border-color: #e4c5bc;
+}
+
+.error-card h3 {
+  color: #965b50;
+}
+
+ion-button {
+  --background: #765936;
+  --color: #fffaf0;
+  --border-radius: 10px;
+  margin-top: 13px;
+  text-transform: none;
+}
+
+.profile-card {
+  padding: 25px;
+  border: 1px solid #e5d8c0;
+  border-radius: 20px;
+  background: #fffefa;
+  box-shadow: 0 5px 18px rgba(74, 53, 30, .045);
+}
+
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 3px solid #d9c397;
+  border-radius: 50%;
+  background: #f3e8d5;
+  color: #856641;
+  font-size: 48px;
+  box-shadow: 0 4px 14px rgba(96, 67, 42, .12);
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.profile-card h2 {
+  margin: 0;
+  color: #60472e;
+  text-align: center;
+  font-size: 19px;
+}
+
+.profile-login {
+  margin: 7px 0 23px;
+  color: #a17c47;
+  text-align: center;
+  font-size: 12px;
+}
+
+.profile-details {
+  display: grid;
+  gap: 0;
+}
+
+.profile-details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 0;
+  border-top: 1px solid #f0e8dc;
+}
+
+.profile-details span {
+  color: #9b8565;
+  font-size: 12px;
+}
+
+.profile-details strong {
+  color: #60472e;
+  font-size: 12px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 700px) {
+  .page-content {
+    margin-top: 38px;
+  }
+
+  .welcome-card {
+    min-height: 390px;
+  }
+
+  .loan-card {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .page-content {
+    width: calc(100% - 24px);
+    margin-top: 20px;
+  }
+
+  .welcome-card {
+    min-height: 310px;
+    padding: 30px 17px;
+  }
+
+  .welcome-overline {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .loan-card summary {
+    padding: 15px 12px;
+  }
+
+  .loan-data {
+    padding: 14px 12px;
+    gap: 12px;
+  }
+
+  .loan-book {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .book-state {
+    font-size: 9px;
+  }
+
+  .profile-card {
+    padding: 19px 15px;
+  }
+}

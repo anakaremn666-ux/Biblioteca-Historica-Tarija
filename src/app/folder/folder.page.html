@@ -1,0 +1,192 @@
+
+<ion-content [fullscreen]="true">
+  <main class="page-content">
+
+    @if (folder() === 'Inicio') {
+      <section class="welcome-card">
+        <span class="welcome-overline">BIBLIOTECA HISTÓRICA DE TARIJA</span>
+        <div class="ornament">✦</div>
+        <h1>¡Bienvenido/a!</h1>
+        <h2>{{ nombreCompleto() }}</h2>
+        <div class="welcome-divider"></div>
+        <p>Es un placer tenerte nuevamente en nuestra biblioteca.</p>
+        <span class="welcome-footer">CULTURA · CONOCIMIENTO · HISTORIA</span>
+      </section>
+
+      <section class="welcome-information">
+        <div class="information-symbol">✧</div>
+        <h2>Un mundo de conocimiento te espera</h2>
+        <p>
+          Consulta tus préstamos y mantente al día con los libros
+          que forman parte de tu experiencia en nuestra biblioteca.
+        </p>
+        <button routerLink="/folder/Prestamos">
+          Consultar mis préstamos
+          <span>→</span>
+        </button>
+      </section>
+    }
+
+    @else if (folder() === 'Prestamos') {
+      <section class="section-heading">
+        <span class="eyebrow">TU ACTIVIDAD EN LA BIBLIOTECA</span>
+        <h1>Mis préstamos</h1>
+        <p>Consulta los préstamos registrados a tu nombre y revisa los libros que contiene cada uno.</p>
+      </section>
+
+      <div class="loan-summary">
+        <div>
+          <span class="summary-number">{{ prestamos.length }}</span>
+          <span class="summary-label">Préstamos registrados</span>
+        </div>
+        <div class="summary-decoration">▤</div>
+      </div>
+
+      @if (error) {
+        <div class="state-card error-card">
+          <h3>No se pudieron cargar los préstamos</h3>
+          <p>{{ error }}</p>
+          <ion-button (click)="cargarPrestamos()">Reintentar</ion-button>
+        </div>
+      }
+
+      @else if (prestamos.length === 0) {
+        <div class="empty-card">
+          <div class="empty-icon">▤</div>
+          <h2>{{ mensajePrestamos || 'Usted no se realizó ningún préstamo.' }}</h2>
+        </div>
+      }
+
+      @else {
+        <section class="records-list">
+          @for (prestamo of prestamos; track prestamo.codp) {
+            <details class="loan-card">
+              <summary>
+                <div class="loan-main">
+                  <span class="loan-label">PRÉSTAMO</span>
+                  <h2>Préstamo #{{ prestamo.codp }}</h2>
+                  <span class="loan-date">
+                    Fecha: {{ prestamo.fecha | date:'dd/MM/yyyy' }}
+                  </span>
+                </div>
+
+                <div class="loan-summary-right">
+                  <span
+                    class="status-pill"
+                    [class.active]="prestamo.estado === 1 && ejemplaresPendientes(prestamo).length > 0"
+                    [class.completed]="prestamo.estado === 1 && ejemplaresPendientes(prestamo).length === 0"
+                    [class.inactive]="prestamo.estado !== 1">
+                    {{
+                      prestamo.estado !== 1
+                        ? 'Dado de baja'
+                        : ejemplaresPendientes(prestamo).length > 0
+                          ? 'Activo'
+                          : 'Devuelto'
+                    }}
+                  </span>
+                  <span class="expand-icon">⌄</span>
+                </div>
+              </summary>
+
+              <div class="loan-data">
+                <div>
+                  <span>Fecha de inicio</span>
+                  <strong>{{ prestamo.fini | date:'dd/MM/yyyy' }}</strong>
+                </div>
+                <div>
+                  <span>Fecha de devolución</span>
+                  <strong>{{ prestamo.ffin | date:'dd/MM/yyyy' }}</strong>
+                </div>
+                <div>
+                  <span>Tipo de préstamo</span>
+                  <strong>{{ prestamo.tipopres }}</strong>
+                </div>
+                <div>
+                  <span>Cantidad de libros</span>
+                  <strong>{{ prestamo.ejemplares.length }}</strong>
+                </div>
+              </div>
+
+              <div class="loan-books-heading">
+                <span>DETALLE DEL PRÉSTAMO</span>
+                <span>{{ prestamo.ejemplares.length }} ejemplares</span>
+              </div>
+
+              @for (ejemplar of prestamo.ejemplares; track ejemplar.codinv) {
+                <div class="loan-book">
+                  <div class="book-symbol">▤</div>
+                  <div class="book-information">
+                    <strong>{{ ejemplar.titulo }}</strong>
+                    <span>Inventario: {{ ejemplar.codinv }}</span>
+                  </div>
+                  <span
+                    class="book-state"
+                    [class.returned]="ejemplar.estadoDetalle !== 1 || ejemplar.estado !== 1">
+                    {{
+                      ejemplar.estadoDetalle === 1 && ejemplar.estado === 1
+                        ? 'Prestado'
+                        : 'Devuelto'
+                    }}
+                  </span>
+                </div>
+              }
+            </details>
+          }
+        </section>
+      }
+    }
+
+    @else if (folder() === 'Mi-cuenta') {
+      <section class="section-heading">
+        <span class="eyebrow">INFORMACIÓN PERSONAL</span>
+        <h1>Mi cuenta</h1>
+        <p>Consulta los datos asociados a tu cuenta de biblioteca.</p>
+      </section>
+
+      <section class="profile-card">
+        <div class="profile-avatar">
+          @if (fotoPerfilUrl) {
+            <img
+              [src]="fotoPerfilUrl"
+              alt="Fotografía del usuario"
+              (error)="errorFotoPerfil()"
+            />
+          } @else {
+            <span>♙</span>
+          }
+        </div>
+
+        <h2>{{ nombreCompleto() }}</h2>
+        <p class="profile-login">{{ perfil?.login }}</p>
+
+        <div class="profile-details">
+          <div>
+            <span>Nombre</span>
+            <strong>{{ perfil?.nombre || 'No registrado' }}</strong>
+          </div>
+          <div>
+            <span>Apellido paterno</span>
+            <strong>{{ perfil?.ap || 'No registrado' }}</strong>
+          </div>
+          <div>
+            <span>Apellido materno</span>
+            <strong>{{ perfil?.am || 'No registrado' }}</strong>
+          </div>
+          <div>
+            <span>Cédula de identidad</span>
+            <strong>{{ perfil?.ci || 'No registrada' }}</strong>
+          </div>
+          <div>
+            <span>Teléfono</span>
+            <strong>{{ obtenerTelefonos() }}</strong>
+          </div>
+          <div>
+            <span>Tipo de personal</span>
+            <strong>{{ perfil?.tipoPersonal || 'No registrado' }}</strong>
+          </div>
+        </div>
+      </section>
+    }
+
+  </main>
+</ion-content>

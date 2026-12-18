@@ -1,0 +1,59 @@
+
+<ion-content [fullscreen]="true" class="login-content">
+  <main class="login-page">
+    <section class="login-card">
+
+      <img
+        src="assets/icon/picaflor.png"
+        alt="Biblioteca Histórica de Tarija"
+        class="login-logo"
+      >
+
+      <h2>INICIAR SESIÓN CON:</h2>
+
+      <form (ngSubmit)="ingresar()">
+
+        <label for="login">Login:</label>
+
+        <ion-input
+          id="login"
+          name="login"
+          [(ngModel)]="login"
+          placeholder="Ingrese login."
+          autocomplete="username"
+          fill="outline">
+        </ion-input>
+
+        <label for="passwd">Password:</label>
+
+        <ion-input
+          id="passwd"
+          name="passwd"
+          [(ngModel)]="passwd"
+          type="password"
+          placeholder="Ingrese su password."
+          autocomplete="current-password"
+          fill="outline">
+        </ion-input>
+
+        @if (error) {
+          <p class="error-message">{{ error }}</p>
+        }
+
+        <ion-button
+          type="submit"
+          [disabled]="cargando">
+
+          @if (cargando) {
+            <ion-spinner name="crescent"></ion-spinner>
+          } @else {
+            Ingresar
+          }
+
+        </ion-button>
+
+      </form>
+
+    </section>
+  </main>
+</ion-content>

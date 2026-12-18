@@ -1,0 +1,348 @@
+
+ion-app {
+  --ion-background-color: #fbfaf7;
+}
+
+#main-content {
+  min-height: 100%;
+  position: relative;
+  background: #fbfaf7;
+}
+
+.topbar {
+  position: relative;
+  z-index: 10;
+  height: 76px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fffefa;
+  border-bottom: 1px solid #e8dcc5;
+  box-shadow: 0 3px 14px rgba(80, 58, 35, 0.05);
+}
+
+.topbar-brand,
+.topbar-actions {
+  display: flex;
+  align-items: center;
+}
+
+.topbar-brand {
+  gap: 11px;
+}
+
+.topbar-brand img {
+  width: 43px;
+  height: 43px;
+  object-fit: contain;
+}
+
+.topbar-brand div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.topbar-brand strong {
+  color: #60472e;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.topbar-brand span {
+  color: #a08765;
+  font-size: 11px;
+}
+
+.topbar-actions {
+  gap: 15px;
+}
+
+.profile-trigger {
+  width: 43px;
+  height: 43px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid #d5bd91;
+  border-radius: 50%;
+  background: #f5ead6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.profile-trigger img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+}
+
+.main-menu-button {
+  --color: #745735;
+  --background: #f5ead6;
+  --border-radius: 12px;
+  width: 43px;
+  height: 43px;
+}
+
+ion-menu {
+  --width: min(310px, 86vw);
+  --background: #fffefa;
+}
+
+ion-menu ion-content {
+  --background: #fffefa;
+}
+
+.menu-brand {
+  min-height: 245px;
+  padding: 28px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: linear-gradient(145deg, #fffaf0, #eee0c4);
+  border-bottom: 1px solid #ddc79f;
+}
+
+.menu-brand img {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  margin-bottom: 13px;
+}
+
+.menu-brand span {
+  color: #a17c47;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.menu-brand h2 {
+  margin: 7px 0;
+  color: #60472e;
+  font-size: 25px;
+  font-weight: 750;
+}
+
+.menu-brand p {
+  margin: 8px 0 0;
+  color: #92734b;
+  font-size: 12px;
+}
+
+.gold-line {
+  width: 55px;
+  height: 2px;
+  background: #b18b50;
+  margin-top: 9px;
+}
+
+.menu-heading {
+  padding: 27px 24px 13px;
+  color: #a17c47;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.menu-list {
+  padding: 0 13px;
+  background: transparent;
+}
+
+.menu-list ion-item {
+  --background: transparent;
+  --background-hover: #f4ead9;
+  --background-activated: #f4ead9;
+  --color: #60472e;
+  --border-radius: 13px;
+  --min-height: 58px;
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.menu-list ion-item.selected {
+  --background: #f0e3ca;
+  --color: #76552e;
+}
+
+.menu-icon {
+  width: 35px;
+  color: #a17c47;
+  font-size: 23px;
+  text-align: center;
+  margin-right: 12px;
+}
+
+.menu-footer {
+  position: absolute;
+  bottom: 24px;
+  width: 100%;
+  text-align: center;
+  color: #aa987c;
+  font-size: 11px;
+}
+
+.profile-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(36, 29, 20, 0.12);
+}
+
+.profile-popover {
+  position: absolute;
+  top: 86px;
+  right: 18px;
+  z-index: 21;
+  width: min(340px, calc(100vw - 28px));
+  padding: 19px;
+  border: 1px solid #e4d4b6;
+  border-radius: 18px;
+  background: #fffefa;
+  box-shadow: 0 14px 45px rgba(57, 42, 24, 0.17);
+}
+
+.popover-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #a17c47;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.popover-heading button {
+  border: 0;
+  background: transparent;
+  color: #806044;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.popover-user {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 18px 0;
+  border-bottom: 1px solid #eee3d0;
+}
+
+.popover-user img {
+  display: block;
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  border: 2px solid #d7bd8d;
+  background: #f3e8d5;
+}
+
+.popover-user h3 {
+  margin: 0 0 5px;
+  color: #60472e;
+  font-size: 15px;
+}
+
+.popover-user p {
+  margin: 0;
+  color: #9b8565;
+  font-size: 12px;
+}
+
+.popover-data {
+  display: grid;
+  gap: 13px;
+  padding: 18px 0;
+}
+
+.popover-data div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.popover-data span {
+  color: #9b8565;
+}
+
+.popover-data strong {
+  color: #60472e;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.account-button,
+.logout-button {
+  width: 100%;
+  min-height: 43px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.account-button {
+  border: 1px solid #d8c39d;
+  background: #f8f1e4;
+  color: #745735;
+}
+
+.logout-button {
+  margin-top: 9px;
+  border: 1px solid #ead9d3;
+  background: #fff8f5;
+  color: #92584c;
+}
+
+.logout-button span {
+  margin-right: 7px;
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    height: 68px;
+    padding: 0 13px;
+  }
+
+  .topbar-brand img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .topbar-brand strong {
+    font-size: 13px;
+  }
+
+  .topbar-brand span {
+    font-size: 10px;
+  }
+
+  .topbar-actions {
+    gap: 9px;
+  }
+
+  .profile-trigger,
+  .main-menu-button {
+    width: 39px;
+    height: 39px;
+  }
+
+  .profile-popover {
+    top: 77px;
+    right: 10px;
+  }
+}

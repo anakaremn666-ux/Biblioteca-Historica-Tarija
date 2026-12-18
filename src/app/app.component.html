@@ -1,0 +1,133 @@
+
+<ion-app>
+  @if (tieneSesion()) {
+    <ion-menu side="end" contentId="main-content" menuId="main-menu" type="overlay">
+      <ion-content>
+        <div class="menu-brand">
+          <img src="assets/icon/picaflor.png" alt="Biblioteca Histórica">
+          <span>BIBLIOTECA HISTÓRICA</span>
+          <h2>De Tarija</h2>
+          <div class="gold-line"></div>
+          <p>Tu espacio de lectura</p>
+        </div>
+
+        <div class="menu-heading">MENÚ PRINCIPAL</div>
+
+        <ion-list class="menu-list">
+          <ion-item
+            button
+            lines="none"
+            routerLink="/folder/Prestamos"
+            routerLinkActive="selected"
+            (click)="cerrarPerfil()">
+            <span class="menu-icon">▤</span>
+            <ion-label>Mis préstamos</ion-label>
+          </ion-item>
+
+          <ion-item
+            button
+            lines="none"
+            routerLink="/folder/Mi-cuenta"
+            routerLinkActive="selected"
+            (click)="cerrarPerfil()">
+            <span class="menu-icon">♙</span>
+            <ion-label>Mi cuenta</ion-label>
+          </ion-item>
+        </ion-list>
+
+        <div class="menu-footer">
+          Biblioteca Histórica de Tarija
+        </div>
+      </ion-content>
+    </ion-menu>
+  }
+
+  <div id="main-content">
+    @if (tieneSesion()) {
+      <header class="topbar">
+        <div class="topbar-brand">
+          <img src="assets/icon/picaflor.png" alt="Biblioteca">
+          <div>
+            <strong>Biblioteca Histórica</strong>
+            <span>Tarija · Bolivia</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button
+            class="profile-trigger"
+            type="button"
+            aria-label="Ver perfil del usuario"
+            (click)="alternarPerfil()">
+            <img
+              [src]="obtenerFoto()"
+              alt="Foto del usuario"
+              (error)="usarFotoPredeterminada()">
+          </button>
+
+          <ion-menu-button
+            menu="main-menu"
+            class="main-menu-button">
+          </ion-menu-button>
+        </div>
+      </header>
+
+      @if (mostrarPerfil) {
+        <div class="profile-backdrop" (click)="cerrarPerfil()"></div>
+
+        <section class="profile-popover">
+          <div class="popover-heading">
+            <span>MI PERFIL</span>
+            <button type="button" (click)="cerrarPerfil()">×</button>
+          </div>
+
+          <div class="popover-user">
+            <img
+              [src]="obtenerFoto()"
+              alt="Foto del usuario"
+              (error)="usarFotoPredeterminada()">
+
+            <div>
+              <h3>{{ nombreCompleto() }}</h3>
+              <p>{{ perfil?.login }}</p>
+            </div>
+          </div>
+
+          <div class="popover-data">
+            <div>
+              <span>Documento</span>
+              <strong>{{ perfil?.ci || 'No registrado' }}</strong>
+            </div>
+
+            <div>
+              <span>Teléfono</span>
+              <strong>{{ obtenerTelefono() }}</strong>
+            </div>
+
+            <div>
+              <span>Tipo de personal</span>
+              <strong>{{ perfil?.tipoPersonal || 'Usuario' }}</strong>
+            </div>
+          </div>
+
+          <button
+            class="account-button"
+            type="button"
+            (click)="irAMiCuenta()">
+            Ver mi cuenta
+          </button>
+
+          <button
+            class="logout-button"
+            type="button"
+            (click)="cerrarSesion()">
+            <span>↪</span>
+            Cerrar sesión
+          </button>
+        </section>
+      }
+    }
+
+    <ion-router-outlet></ion-router-outlet>
+  </div>
+</ion-app>

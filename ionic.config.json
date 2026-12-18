@@ -1,0 +1,7 @@
+{
+  "name": "proyMenu",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
